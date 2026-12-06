@@ -1,0 +1,26 @@
+mysql> SELECT * FROM students;
++------+---------+------+
+| id   | name    | age  |
++------+---------+------+
+|    1 | AMEESHA |   20 |
+|    2 | AFRIDA  |   20 |
+|    3 | HONEY   |    9 |
+|    4 | MAHIR   |    6 |
++------+---------+------+
+4 rows in set (0.00 sec)
+
+mysql> -- delete command
+mysql> DELETE students WHERE age>10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE age>10' at line 1
+mysql> -- delete command
+mysql> DELETE FROM students WHERE age>=10;
+Query OK, 2 rows affected (0.09 sec)
+
+mysql> SELECT * FROM students;
++------+-------+------+
+| id   | name  | age  |
++------+-------+------+
+|    3 | HONEY |    9 |
+|    4 | MAHIR |    6 |
++------+-------+------+
+2 rows in set (0.01 sec)
