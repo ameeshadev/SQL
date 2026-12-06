@@ -1,0 +1,52 @@
+mysql> USE college;
+Database changed
+mysql> CREATE TABLE students(
+    -> id INT,
+    -> name VARCHAR(50),
+    -> age INT);
+Query OK, 0 rows affected (0.13 sec)
+
+mysql> INSERT INTO students  VALUES(1,"AMEESHA",20),(2,"AFFULLU",20),(3,"HONEY",9),(4,"MAHIR",6);
+Query OK, 4 rows affected (0.06 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM students;
++------+---------+------+
+| id   | name    | age  |
++------+---------+------+
+|    1 | AMEESHA |   20 |
+|    2 | AFFULLU |   20 |
+|    3 | HONEY   |    9 |
+|    4 | MAHIR   |    6 |
++------+---------+------+
+4 rows in set (0.00 sec)
+
+mysql> -- select command
+mysql> SELECT name FROM students;
++---------+
+| name    |
++---------+
+| AMEESHA |
+| AFFULLU |
+| HONEY   |
+| MAHIR   |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> -- update command
+mysql> UPDATE students SET name="AFRIDA" WHERE id=2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM students;
++------+---------+------+
+| id   | name    | age  |
++------+---------+------+
+|    1 | AMEESHA |   20 |
+|    2 | AFRIDA  |   20 |
+|    3 | HONEY   |    9 |
+|    4 | MAHIR   |    6 |
++------+---------+------+
+4 rows in set (0.00 sec)
+
+mysql>
