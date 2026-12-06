@@ -1,0 +1,17 @@
+mysql> SELECT * FROM students;
++------+-------+------+
+| id   | name  | age  |
++------+-------+------+
+|    3 | HONEY |    9 |
+|    4 | MAHIR |    6 |
++------+-------+------+
+2 rows in set (0.01 sec)
+mysql> SELECT * FROM students;
++------+-------+------+
+| id   | name  | age  |
++------+-------+------+
+|    3 | HONEY |    9 |
+|    4 | MAHIR |    6 |
+|    3 | LEELA |   21 |
++------+-------+------+
+3 rows in set (0.00 sec)
