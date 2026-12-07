@@ -1,0 +1,50 @@
+mysql> CREATE DATABASE total;
+Query OK, 1 row affected (0.16 sec)
+
+mysql> USE total;
+Database changed
+mysql> CREATE TABLE details(
+    -> id INT,
+    -> name VARCHAR(50),
+    -> branch VARCHAR(20),
+    -> marks INT,
+    -> grade VARCHAR(20) );
+Query OK, 0 rows affected (0.15 sec)
+
+mysql> INSERT INTO details
+    -> VALUES(1,"AMEESHA","CSE",95,"A"),
+    -> (2,"AFFULLU","AIDS",90,"A"),
+    -> (3,"ARIFA","IT",85,"B")
+    -> (4,"LEELA","AIDS",77,"C");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(4,"LEELA","AIDS",77,"C")' at line 5
+mysql> INSERT INTO details
+    -> VALUES(1,"AMEESHA","CSE",95,"A"),
+    -> (2,"AFFULLU","AIDS",90,"A"),
+    -> (3,"ARIFA","IT",85,"B"),
+    -> (4,"LEELA","AIDS",77,"C");
+Query OK, 4 rows affected (0.09 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM details;
++------+---------+--------+-------+-------+
+| id   | name    | branch | marks | grade |
++------+---------+--------+-------+-------+
+|    1 | AMEESHA | CSE    |    95 | A     |
+|    2 | AFFULLU | AIDS   |    90 | A     |
+|    3 | ARIFA   | IT     |    85 | B     |
+|    4 | LEELA   | AIDS   |    77 | C     |
++------+---------+--------+-------+-------+
+4 rows in set (0.01 sec)
+
+mysql> --where clause
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--where clause' at line 1
+mysql> SELECT * FROM details
+    -> WHERE marks>=90;
++------+---------+--------+-------+-------+
+| id   | name    | branch | marks | grade |
++------+---------+--------+-------+-------+
+|    1 | AMEESHA | CSE    |    95 | A     |
+|    2 | AFFULLU | AIDS   |    90 | A     |
++------+---------+--------+-------+-------+
+2 rows in set (0.12 sec)
