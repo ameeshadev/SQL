@@ -1,0 +1,28 @@
+mysql> SELECT * FROM details;
++------+---------+--------+-------+-------+
+| id   | name    | branch | marks | grade |
++------+---------+--------+-------+-------+
+|    1 | AMEESHA | CSE    |    95 | A     |
+|    2 | AFFULLU | AIDS   |    90 | A     |
+|    3 | ARIFA   | IT     |    85 | B     |
+|    4 | LEELA   | AIDS   |    77 | C     |
++------+---------+--------+-------+-------+
+4 rows in set (0.01 sec)
+mysql> SELECT DISTINCT branch FROM details;
++--------+
+| branch |
++--------+
+| CSE    |
+| AIDS   |
+| IT     |
++--------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT grade FROM details LIMIT 2;
++-------+
+| grade |
++-------+
+| A     |
+| A     |
++-------+
+2 rows in set (0.01 sec)
