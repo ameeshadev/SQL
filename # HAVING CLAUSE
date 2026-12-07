@@ -1,0 +1,38 @@
+mysql> SELECT * FROM details
+    -> ORDER BY marks;
++------+---------+--------+-------+-------+
+| id   | name    | branch | marks | grade |
++------+---------+--------+-------+-------+
+|    4 | LEELA   | AIDS   |    77 | C     |
+|    3 | ARIFA   | IT     |    85 | B     |
+|    2 | AFFULLU | AIDS   |    90 | A     |
+|    1 | AMEESHA | CSE    |    95 | A     |
++------+---------+--------+-------+-------+
+4 rows in set (0.12 sec)
+
+mysql> SELECT branch,
+    -> COUNT(branch) FROM details GROUP BY branch;
++--------+---------------+
+| branch | COUNT(branch) |
++--------+---------------+
+| CSE    |             1 |
+| AIDS   |             2 |
+| IT     |             1 |
++--------+---------------+
+3 rows in set (0.15 sec)
+
+mysql> SELECT grade,
+    -> COUNT(grade) FROM details GROUP BY grade HAVING grade
+    -> ;
+Empty set, 3 warnings (0.26 sec)
+
+mysql> SELECT grade, COUNT(grade)
+    -> FROM details
+    -> GROUP BY grade
+    -> HAVING grade = 'A';
++-------+--------------+
+| grade | COUNT(grade) |
++-------+--------------+
+| A     |            2 |
++-------+--------------+
+1 row in set (0.05 sec)
