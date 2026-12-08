@@ -1,0 +1,69 @@
+mysql> SELECT UPPER(name) FROM sudents;
+ERROR 1146 (42S02): Table 'student_db.sudents' doesn't exist
+mysql> SELECT UPPER(name) FROM students;
++-------------+
+| UPPER(name) |
++-------------+
+| AMISHA      |
+| RAVI        |
+| PRIYA       |
+| KIRAN       |
+| SITA        |
+| MANOJ       |
+| ANU         |
+| RAHUL       |
+| DIVYA       |
+| SAI         |
++-------------+
+10 rows in set (0.01 sec)
+
+mysql> SELECT LOWER(department) FROM students;
++-------------------+
+| LOWER(department) |
++-------------------+
+| cse               |
+| ece               |
+| cse               |
+| it                |
+| cse               |
+| ece               |
+| it                |
+| cse               |
+| ece               |
+| it                |
++-------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT LENGTH(marks) FROM students;
++---------------+
+| LENGTH(marks) |
++---------------+
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
+|             2 |
++---------------+
+10 rows in set (0.01 sec)
+
+mysql> SELECT CONCAT(name,'+',department) FROM students;
++-----------------------------+
+| CONCAT(name,'+',department) |
++-----------------------------+
+| Amisha+CSE                  |
+| Ravi+ECE                    |
+| Priya+CSE                   |
+| Kiran+IT                    |
+| Sita+CSE                    |
+| Manoj+ECE                   |
+| Anu+IT                      |
+| Rahul+CSE                   |
+| Divya+ECE                   |
+| Sai+IT                      |
++-----------------------------+
+10 rows in set (0.02 sec)
