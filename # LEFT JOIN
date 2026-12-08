@@ -1,0 +1,60 @@
+mysql> CREATE DATABASE college_database;
+Query OK, 1 row affected (0.20 sec)
+
+mysql> USE college_database;
+Database changed
+mysql> CREATE TABLE students1(
+    -> student_id INT PRIMARY KEY,
+    -> student_name VARCHAR(50),
+    -> department VARCHAR(30) );
+Query OK, 0 rows affected (0.28 sec)
+mysql> INSERT INTO students1 VALUES
+    -> (1,"AMEESHA","CSE"),
+    -> (2,"AFFULLU","AIDS"),
+    -> (3,"LEELA","CSE");
+Query OK, 3 rows affected (0.07 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM students1;
++------------+--------------+------------+
+| student_id | student_name | department |
++------------+--------------+------------+
+|          1 | AMEESHA      | CSE        |
+|          2 | AFFULLU      | AIDS       |
+|          3 | LEELA        | CSE        |
++------------+--------------+------------+
+3 rows in set (0.02 sec)
+mysql> CREATE TABLE marks (
+    ->     mark_id INT PRIMARY KEY,
+    ->     student_id INT,
+    ->     subject VARCHAR(30),
+    ->     marks INT,
+    ->     FOREIGN KEY (student_id) REFERENCES students1(student_id)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+mysql> INSERT INTO marks VALUES
+    -> (101,1,'SQL',90),
+    -> (102,2,'PYTHON',85),
+    -> (103,3,'JAVA',95);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM marks;
++---------+------------+---------+-------+
+| mark_id | student_id | subject | marks |
++---------+------------+---------+-------+
+|     101 |          1 | SQL     |    90 |
+|     102 |          2 | PYTHON  |    85 |
+|     103 |          3 | JAVA    |    95 |
+mysql> SELECT students1.student_name,marks.subject,marks.marks
+    -> FROM students1
+    -> LEFT JOIN marks
+    -> ON students1.student_id=marks.student_id;
++--------------+---------+-------+
+| student_name | subject | marks |
++--------------+---------+-------+
+| AMEESHA      | SQL     |    90 |
+| AFFULLU      | PYTHON  |    85 |
+| LEELA        | JAVA    |    95 |
++--------------+---------+-------+
+3 rows in set (0.02 sec)
