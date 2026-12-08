@@ -1,0 +1,25 @@
+mysql> SELECT students1.student_id,
+    ->        students1.student_name,
+    ->        marks.subject,
+    ->        marks.marks
+    -> FROM students1
+    -> LEFT JOIN marks
+    -> ON students1.student_id = marks.student_id
+    ->
+    -> UNION
+    ->
+    -> SELECT students1.student_id,
+    ->        students1.student_name,
+    ->        marks.subject,
+    ->        marks.marks
+    -> FROM students1
+    -> RIGHT JOIN marks
+    -> ON students1.student_id = marks.student_id;
++------------+--------------+---------+-------+
+| student_id | student_name | subject | marks |
++------------+--------------+---------+-------+
+|          1 | AMEESHA      | SQL     |    90 |
+|          2 | AFFULLU      | PYTHON  |    85 |
+|          3 | LEELA        | JAVA    |    95 |
++------------+--------------+---------+-------+
+3 rows in set (0.14 sec)
